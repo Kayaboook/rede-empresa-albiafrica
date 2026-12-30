@@ -9,7 +9,7 @@ Do cabo na parede à página web: a rede completa de uma empresa fictícia de fl
 - **Liga tudo a tudo.** Um computador do edifício 3 abre o site da empresa, alojado no edifício 1, em cinco saltos. À Internet chega em sete.
 - **Dá endereços sozinha.** Cada departamento tem o seu serviço DHCP. Só os servidores, os routers e o PC do administrador têm endereço fixo.
 - **Tem serviços próprios.** DNS, página web, e-mail, imagens (MEDIA) e TFTP.
-- **Protege-se.** Listas de acesso filtram o que entra e sai pela Internet, e só o PC do administrador pode gerir os routers à distância.
+- **Protege-se.** Listas de acesso controlam quem fala com quem, como se vê mais abaixo.
 
 ![Página da empresa aberta num computador da rede](imagens/site-albiafrica.png)
 
@@ -30,6 +30,15 @@ As ligações entre routers usam endereços privados: cinco sub-redes /29 dentro
 
 Os routers aprendem os caminhos uns dos outros com o protocolo RIPv2, e a saída para a Internet é anunciada a todos por essa via.
 
+## Segurança
+
+As listas de acesso (ACL) aplicam estas regras:
+
+- Só o PC do administrador pode gerir os routers à distância.
+- O edifício 4 não tem acesso à Internet.
+- Os outros edifícios só usam a Internet para páginas web e *ping*.
+- De fora só se chega aos servidores DNS, web e de e-mail, ou a respostas a pedidos feitos de dentro.
+
 ## Abrir a simulação
 
 São precisos os dois ficheiros, porque a rede foi dividida pelos dois elementos do grupo:
@@ -47,9 +56,10 @@ As palavras-passe dos equipamentos são simples e só servem para esta simulaç�
 
 - [Relatório da parte 2](relatorio/relatorio-parte-2.pdf), com as tabelas de encaminhamento e os testes
 - [Enunciado da parte 1](docs/enunciado-parte-1.pdf): edifícios, cablagem e equipamentos
+- [Enunciado da parte 2](docs/enunciado-parte-2.pdf): endereços, encaminhamento, serviços e segurança
 
 ## Contexto
 
-Projeto de Redes de Comunicação de Dados I, da Licenciatura em Engenharia Eletrotécnica e das Telecomunicações da Escola Superior de Tecnologia de Castelo Branco, 2025/2026.
+Projeto de Redes de Comunicação de Dados I, da Licenciatura em Engenharia Eletrotécnica e das Telecomunicações da Escola Superior de Tecnologia de Castelo Branco, 2025/2026. Os enunciados são do docente Hugo Marques e estão aqui com autorização.
 
 Autores: Echarme Kaya (edifícios 1 e 2) e Daizi Edwinka Asse (edifícios 3 e 4).
